@@ -185,7 +185,8 @@ def super_len(o: Any) -> int:
 
             # Having used fstat to determine the file length, we need to
             # confirm that this file was opened up in binary mode.
-            if "b" not in o.mode:
+            mode = getattr(o, "mode", None)
+            if mode is not None and "b" not in mode:
                 warnings.warn(
                     (
                         "Requests has determined the content-length for this "

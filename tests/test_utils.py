@@ -95,6 +95,17 @@ class TestSuperLen:
 
         assert super_len(NoLenBoomFile()) == 0
 
+    def test_super_len_with_fileno_no_mode(self, tmp_path):
+        """Ensure super_len handles objects with fileno() but no mode attribute."""
+        test_file = tmp_path / "test.bin"
+        test_file.write_bytes(b"hello world")
+        with open(test_file, "rb") as f:
+            class FilenoNoModeFile:
+                def fileno(self):
+                    return f.fileno()
+
+            assert super_len(FilenoNoModeFile()) == 11
+
     def test_string(self):
         assert super_len("Test") == 4
 
